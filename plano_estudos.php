@@ -26,15 +26,7 @@ while ($row = $res->fetch_assoc()) {
 
 $conn->close();
 
-$total_cursos      = count($plano);
-$total_disciplinas = 0;
-foreach ($plano as $c) {
-    foreach ($c['anos'] as $sems) {
-        foreach ($sems as $discs) {
-            $total_disciplinas += count($discs);
-        }
-    }
-}
+$total_cursos = count($plano);
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -57,9 +49,8 @@ foreach ($plano as $c) {
         .stat span { display: block; font-size: 42px; font-weight: bold; color: #4CAF50; line-height: 1; margin-bottom: 6px; }
         .stat small { color: #888; font-size: 13px; }
         .curso-card { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 100%; max-width: 750px; margin-bottom: 25px; overflow: hidden; }
-        .curso-header { background: #2e7d32; color: white; padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; }
+        .curso-header { background: #2e7d32; color: white; padding: 16px 22px; }
         .curso-header h3 { font-size: 16px; }
-        .curso-header .badge { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 10px; font-size: 12px; }
         .ano-bloco { border-bottom: 1px solid #f0f0f0; }
         .ano-bloco:last-child { border-bottom: none; }
         .ano-titulo { background: #f1f8e9; padding: 10px 22px; font-weight: bold; color: #2e7d32; font-size: 14px; border-bottom: 1px solid #e8f5e9; }
@@ -87,7 +78,6 @@ foreach ($plano as $c) {
 
     <div class="stats">
         <div class="stat"><span><?php echo $total_cursos; ?></span><small>Curso(s)</small></div>
-        <div class="stat"><span><?php echo $total_disciplinas; ?></span><small>Disciplina(s)</small></div>
     </div>
 
     <?php if (empty($plano)): ?>
@@ -97,7 +87,6 @@ foreach ($plano as $c) {
         <div class="curso-card">
             <div class="curso-header">
                 <h3>🎓 <?php echo htmlspecialchars($c['nome_curso']); ?></h3>
-                <span class="badge"><?php echo $total_disciplinas; ?> disc.</span>
             </div>
 
             <?php if (empty($c['anos'])): ?>

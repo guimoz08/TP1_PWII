@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 18-Mar-2026 às 13:19
+-- Tempo de geração: 19-Mar-2026 às 20:50
 -- Versão do servidor: 10.4.32-MariaDB
 -- versão do PHP: 8.2.12
 
@@ -41,6 +41,13 @@ CREATE TABLE `alunos` (
   `conta_ativa` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Extraindo dados da tabela `alunos`
+--
+
+INSERT INTO `alunos` (`id_aluno`, `login`, `pwd`, `nome`, `email`, `num_aluno`, `data_nascimento`, `telefone`, `email_pessoal`, `pwd_temp`, `conta_ativa`) VALUES
+(12, 'marcos.antonio@alunos.ipca.pt', '$2y$10$DkzphR4V/zjRsZP6bWtCm.TTzox4oePSRdDn/9hQ6sdRMYuKWV3lW', 'Marcos Antonio', 'marcos.antonio@alunos.ipca.pt', 'a00001', '2002-05-04', '921738121', 'marcosantonio@gmail.com', '$2y$10$oZTmDxqiDNUxEE0zYvYNtebDSv9c2EvktIwfiOcwMm.s.hL4p/IvW', 1);
+
 -- --------------------------------------------------------
 
 --
@@ -51,6 +58,14 @@ CREATE TABLE `cursos` (
   `id_curso` int(11) NOT NULL,
   `nome_curso` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Extraindo dados da tabela `cursos`
+--
+
+INSERT INTO `cursos` (`id_curso`, `nome_curso`) VALUES
+(1, 'Desenvolvimento Web e Multimédia'),
+(2, 'Comércio Eletrónico');
 
 -- --------------------------------------------------------
 
@@ -65,6 +80,32 @@ CREATE TABLE `disciplinas` (
   `ano` tinyint(1) NOT NULL DEFAULT 1,
   `semestre` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Extraindo dados da tabela `disciplinas`
+--
+
+INSERT INTO `disciplinas` (`id_disc`, `nome_disc`, `id_curso`, `ano`, `semestre`) VALUES
+(4, 'Fundamentos de Comportamento Organizacional', 2, 1, 1),
+(5, 'Programação Web I', 1, 1, 1),
+(6, 'Estrutura de Dados e Algoritmos', 1, 1, 1),
+(7, 'Fundamentos da Matemática', 1, 1, 1),
+(8, 'Linguagens da Programação', 1, 1, 1),
+(9, 'Análise e Desenvolvimento de Software', 1, 1, 1),
+(10, 'Programação Web II', 1, 1, 2),
+(11, 'Matemática Discreta e Álgebra Linear', 1, 1, 2),
+(12, 'Redes de Computadores', 1, 1, 2),
+(13, 'Publicação e Administração Web', 1, 1, 2),
+(14, 'Armazenamento e Acesso a Dados', 1, 1, 2),
+(15, 'Estatística', 2, 1, 1),
+(16, 'Inglês Técnico', 2, 1, 1),
+(17, 'Sistemas de Informação em E-Commerce', 2, 1, 1),
+(18, 'Fundamentos de Comércio Eletrónico', 2, 1, 1),
+(19, 'Técnicas de Venda', 2, 1, 2),
+(20, 'Direito Aplicado ao Comércio Eletrónico', 2, 1, 2),
+(21, 'Marketing Digital', 2, 1, 2),
+(22, 'Plataformas de E-Commerce e Redes Sociais', 2, 1, 2),
+(23, 'Produção de Conteúdos Digitais', 2, 1, 2);
 
 -- --------------------------------------------------------
 
@@ -88,16 +129,12 @@ CREATE TABLE `fichas_aluno` (
   `id_curso` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
 --
--- Estrutura da tabela `grupos`
+-- Extraindo dados da tabela `fichas_aluno`
 --
 
-CREATE TABLE `grupos` (
-  `ADMIN` varchar(20) NOT NULL,
-  `ALUNO` varchar(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+INSERT INTO `fichas_aluno` (`id_ficha`, `login`, `foto`, `morada`, `codigo_postal`, `nacionalidade`, `estado`, `observacoes`, `validado_por`, `data_validacao`, `created_at`, `updated_at`, `id_curso`) VALUES
+(12, 'marcosantonio@gmail.com', 'uploads/fotos/marcosantonio_gmail_com_1773834037.png', 'Rua dos Passes, 221', '4700-777', 'Brasileira', 'aprovada', '', 'gestor1', '2026-03-18 11:40:51', '2026-03-18 11:40:37', '2026-03-18 11:40:51', 1);
 
 -- --------------------------------------------------------
 
@@ -110,6 +147,13 @@ CREATE TABLE `matriculas` (
   `login` varchar(100) NOT NULL,
   `id_curso` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Extraindo dados da tabela `matriculas`
+--
+
+INSERT INTO `matriculas` (`id_matricula`, `login`, `id_curso`) VALUES
+(4, 'marcos.antonio@alunos.ipca.pt', 1);
 
 -- --------------------------------------------------------
 
@@ -156,16 +200,12 @@ CREATE TABLE `pedidos_matricula` (
   `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
 --
--- Estrutura da tabela `plano_estudos`
+-- Extraindo dados da tabela `pedidos_matricula`
 --
 
-CREATE TABLE `plano_estudos` (
-  `CURSOS` int(11) NOT NULL,
-  `DISCIPLINA` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+INSERT INTO `pedidos_matricula` (`id_pedido`, `login`, `id_curso`, `estado`, `observacoes`, `decidido_por`, `data_decisao`, `created_at`) VALUES
+(4, 'marcosantonio@gmail.com', 1, 'aprovado', '', 'funcionario1', '2026-03-18 11:41:18', '2026-03-18 11:41:04');
 
 -- --------------------------------------------------------
 
@@ -179,6 +219,15 @@ CREATE TABLE `users` (
   `grupo` int(11) NOT NULL,
   `tipo` varchar(20) NOT NULL DEFAULT 'gestor'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Extraindo dados da tabela `users`
+--
+
+INSERT INTO `users` (`login`, `pwd`, `grupo`, `tipo`) VALUES
+('funcionario1', '$2y$10$IGm1odYvPlsamBHgBCkm6.EhTGSAltFYx2vi5fX4iS9WXqmRLeqeu', 1, 'funcionario'),
+('funcionario2', '$2y$10$2B6uB4OlUuI2UT5jGbRQxeinIxt5TFOBHANd1VsJLRtVIYlekO3hu', 1, 'funcionario'),
+('gestor1', '$2y$10$9LGr.CFKUiDxLaXs5LrGBu6UlbePAPxPe9aimLed.efQk6nD93IMm', 1, 'gestor');
 
 --
 -- Índices para tabelas despejadas
@@ -212,12 +261,6 @@ ALTER TABLE `fichas_aluno`
   ADD PRIMARY KEY (`id_ficha`),
   ADD UNIQUE KEY `unico_aluno` (`login`),
   ADD KEY `id_curso` (`id_curso`);
-
---
--- Índices para tabela `grupos`
---
-ALTER TABLE `grupos`
-  ADD PRIMARY KEY (`ADMIN`);
 
 --
 -- Índices para tabela `matriculas`
@@ -265,31 +308,31 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT de tabela `alunos`
 --
 ALTER TABLE `alunos`
-  MODIFY `id_aluno` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_aluno` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de tabela `cursos`
 --
 ALTER TABLE `cursos`
-  MODIFY `id_curso` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_curso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de tabela `disciplinas`
 --
 ALTER TABLE `disciplinas`
-  MODIFY `id_disc` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_disc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de tabela `fichas_aluno`
 --
 ALTER TABLE `fichas_aluno`
-  MODIFY `id_ficha` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_ficha` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de tabela `matriculas`
 --
 ALTER TABLE `matriculas`
-  MODIFY `id_matricula` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_matricula` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de tabela `notas`
@@ -307,7 +350,7 @@ ALTER TABLE `pautas`
 -- AUTO_INCREMENT de tabela `pedidos_matricula`
 --
 ALTER TABLE `pedidos_matricula`
-  MODIFY `id_pedido` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pedido` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Restrições para despejos de tabelas
