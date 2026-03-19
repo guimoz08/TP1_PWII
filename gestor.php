@@ -107,10 +107,10 @@ $conn->close();
             <h3>Plano de Estudos</h3>
             <p>Ver cursos e disciplinas</p>
         </a>
-        <a href="gerir_alunos.php" class="card">
+        <a href="consultar_alunos.php" class="card">
             <span class="icon">👥</span>
-            <h3>Gerir Alunos</h3>
-            <p>Consultar e remover alunos</p>
+            <h3>Consultar Alunos</h3>
+            <p>Visualizar alunos ativos matriculados</p>
         </a>
         <a href="validar_fichas.php" class="card">
             <span class="icon">📝</span>

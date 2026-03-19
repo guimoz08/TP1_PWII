@@ -1,5 +1,5 @@
 <?php
-$tipo_requerido = 'gestor';
+$tipo_requerido = 'funcionario';
 require_once 'auth.php';
 require_once 'config.php';
 
@@ -119,9 +119,9 @@ $conn->close();
     <title>Gerir Alunos</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%); min-height: 100vh; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #e3f2fd 0%, #ede7f6 100%); min-height: 100vh; }
 
-        header { background: #2e7d32; color: white; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        header { background: #1565c0; color: white; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
         header h1 { font-size: 18px; }
         .header-right { display: flex; align-items: center; gap: 12px; }
         .user-badge { background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 20px; font-size: 13px; }
@@ -129,21 +129,21 @@ $conn->close();
         a.logout:hover { background: rgba(255,255,255,0.35); }
 
         .main { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; }
-        h2 { color: #1b5e20; margin-bottom: 20px; font-size: 22px; }
+        h2 { color: #0d47a1; margin-bottom: 20px; font-size: 22px; }
 
         .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 100%; max-width: 780px; margin-bottom: 25px; }
-        .card-title { font-size: 16px; font-weight: bold; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #c8e6c9; color: #2e7d32; }
+        .card-title { font-size: 16px; font-weight: bold; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #bbdefb; color: #1565c0; }
         .card-title.edit { color: #e65100; border-bottom-color: #ffcc80; }
 
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px; color: #444; }
         input { width: 100%; padding: 10px 13px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
-        input:focus { outline: none; border-color: #4CAF50; }
+        input:focus { outline: none; border-color: #1976d2; }
         input.edit:focus { border-color: #e65100; }
 
         .btn-row { display: flex; gap: 10px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
-        .btn-add  { background: #4CAF50; color: white; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
-        .btn-add:hover { background: #45a049; }
+        .btn-add  { background: #1976d2; color: white; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        .btn-add:hover { background: #1565c0; }
         .btn-save { background: #e65100; color: white; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
         .btn-save:hover { background: #bf360c; }
         .btn-cancel { background: #eee; color: #555; padding: 11px 22px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; text-decoration: none; }
@@ -155,7 +155,7 @@ $conn->close();
 
         .table-wrap { width: 100%; overflow-x: auto; border-radius: 10px; }
         table { border-collapse: collapse; width: 100%; min-width: 940px; }
-        th { background: #4CAF50; color: white; padding: 11px 14px; text-align: left; font-size: 13px; white-space: nowrap; }
+        th { background: #1976d2; color: white; padding: 11px 14px; text-align: left; font-size: 13px; white-space: nowrap; }
         td { padding: 11px 14px; border-bottom: 1px solid #f0f0f0; font-size: 13px; color: #333; vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
         tr:hover td { background: #f1f8e9; }
@@ -241,7 +241,7 @@ $conn->close();
     <?php else: ?>
     <!-- Informação -->
     <div class="card" style="background:#e3f2fd;border-left:4px solid #1976d2;">
-        <p style="font-size:14px;color:#1565c0;">ℹ️ Os alunos registam-se automaticamente através do portal de candidatura. Aqui apenas podes editar ou remover alunos já matriculados.</p>
+        <p style="font-size:14px;color:#1565c0;">ℹ️ Aqui podes consultar, editar ou remover alunos já matriculados. Os registos iniciais continuam a ser feitos pelo portal de candidatura.</p>
     </div>
     <?php endif; ?>
 
@@ -300,8 +300,8 @@ $conn->close();
     </div>
 
     <div class="nav">
-        <a href="gestor.php">🏠 Painel Gestor</a>
-        <a href="cursos.php">🎓 Gerir Cursos</a>
+        <a href="funcionario.php">🏠 Painel Funcionário</a>
+        <a href="gerir_pedidos.php">📋 Pedidos de Matrícula</a>
     </div>
 </div>
 <script>

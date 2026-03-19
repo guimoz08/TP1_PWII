@@ -89,6 +89,11 @@ $conn->close();
             <h3>Pedidos de Matrícula <?php if ($total_pendentes > 0): ?><span class="badge-alerta"><?php echo $total_pendentes; ?></span><?php endif; ?></h3>
             <p>Aprovar ou rejeitar pedidos</p>
         </a>
+        <a href="gerir_alunos.php" class="card">
+            <span class="icon">👥</span>
+            <h3>Gerir Alunos</h3>
+            <p>Editar ou remover alunos matriculados</p>
+        </a>
         <a href="pautas.php" class="card">
             <span class="icon">📊</span>
             <h3>Pautas de Avaliação</h3>

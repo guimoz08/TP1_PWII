@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+// Impede o navegador de reutilizar páginas autenticadas após logout.
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+header("Expires: Thu, 01 Jan 1970 00:00:00 GMT");
+
 // Expiração de sessão após 30 minutos de inatividade
 $timeout = 1800;
 if (isset($_SESSION['ultimo_acesso']) && (time() - $_SESSION['ultimo_acesso']) > $timeout) {
@@ -23,4 +29,12 @@ if (isset($tipo_requerido)) {
         exit;
     }
 }
+
+echo '<script>
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+</script>';
 ?>

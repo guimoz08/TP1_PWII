@@ -184,11 +184,11 @@ $conn->close();
             <div class="erro">⚠️ <?php echo htmlspecialchars($erro); ?></div>
         <?php endif; ?>
 
-        <form method="POST" action="">
+        <form method="POST" action="" autocomplete="off">
             <label for="login">Email ou utilizador:</label>
-            <input type="text" name="login" id="login" placeholder="Email ou utilizador" required autofocus>
+            <input type="text" name="login" id="login" placeholder="Email ou utilizador" autocomplete="username" required autofocus>
             <label for="pwd">Password:</label>
-            <input type="password" name="pwd" id="pwd" placeholder="••••••••" required>
+            <input type="password" name="pwd" id="pwd" placeholder="••••••••" autocomplete="current-password" required>
             <button type="submit">Entrar</button>
         </form>
 
@@ -196,5 +196,13 @@ $conn->close();
             Candidato? <a href="registo.php">Criar conta</a>
         </div>
     </div>
+<script>
+window.addEventListener('pageshow', function () {
+    var login = document.getElementById('login');
+    var pwd = document.getElementById('pwd');
+    if (login) login.value = '';
+    if (pwd) pwd.value = '';
+});
+</script>
 </body>
 </html>
